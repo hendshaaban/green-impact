@@ -132,15 +132,11 @@
     input.value = state.query;
     input.addEventListener("input", function () { state.query = input.value; renderRows(list, live); });
     renderRows(list, live);
-    var requirements = site.indicators.reduce(function (n, ind) { return n + ind.requirements.length; }, 0);
 
     return [
       el("section", { class: "hero" },
         el("h1", {}, "خدمة المجتمع ", el("span", {}, "وتنمية البيئة")),
-        el("p", {}, "كلية الحاسبات والمعلومات، جامعة قناة السويس"),
-        el("ul", { class: "pills" },
-          el("li", {}, site.indicators.length + " مؤشرات"),
-          el("li", {}, requirements + " متطلبًا"))),
+        el("p", {}, "إسهامات كلية الحاسبات والمعلومات في خدمة المجتمع وتنمية البيئة والاستدامة، وينظّم خططها وتقاريرها وأدلتها وفق تسعة مؤشرات.")),
       el("div", { class: "search", role: "search" }, input, layoutSwitch(list)),
       list,
       live
