@@ -25,13 +25,15 @@ Open `index.html` in a browser to preview it.
    (for example `i06-r1-plan-2026.pdf`, under 10 MB) and add `{ title, year, path }`.
 4. **Restricted requirement (1.4, 1.5, 2.2, 3.1):** do NOT upload it to GitHub. Keep it in Drive,
    set sharing to "Restricted" for named people, and add `{ title, year, url }`.
-5. Run `node check.js`, then commit.
+5. Run `node check.js`, then commit. Include `index.html` if it changed: the check updates the
+   `?v=` tags that stop browsers from showing old cached files.
 
 To mark outdated evidence, add `needsUpdate: true` to the requirement.
 To restrict another requirement, add `restricted: true` to it.
 
 ## Add records and figures
-Copy the example line in `assets/records.js` into the list, edit it, run `node check.js`.
+Copy the example line in `assets/records.js` into the list, edit it, run `node check.js`,
+then commit it together with `index.html`.
 Everything in this file is public: totals only, no personal data.
 
 How the figures are calculated:

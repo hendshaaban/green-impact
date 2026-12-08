@@ -60,4 +60,15 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
+// رقم إصدار لكل ملف CSS/JS من محتواه، حتى لا يعرض المتصفح نسخة قديمة مخزّنة.
+const page = path.join(__dirname, "index.html");
+const html = fs.readFileSync(page, "utf8");
+const stamped = html.replace(/"(assets\/[\w-]+\.(?:css|js))(?:\?v=\w+)?"/g, (m, file) => {
+  const hash = require("crypto").createHash("md5").update(fs.readFileSync(path.join(__dirname, file))).digest("hex");
+  return `"${file}?v=${hash.slice(0, 8)}"`;
+});
+if (stamped !== html) {
+  fs.writeFileSync(page, stamped);
+  console.log("تم تحديث أرقام الإصدار في index.html، أضِفه إلى الـ commit.");
+}
 console.log(`تم الفحص: ${window.SITE.indicators.length} مؤشرات، ${ids.size} متطلبًا، لا توجد أخطاء.`);
