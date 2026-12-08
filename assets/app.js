@@ -3,7 +3,7 @@
 
   var site = window.SITE;
   var main = document.getElementById("main");
-  var state = { query: "", publishedOnly: false, layout: "grid" };
+  var state = { query: "", layout: "grid" };
   try { if (localStorage.getItem("gi-layout") === "list") state.layout = "list"; } catch (e) {}
 
   function pad(n) { return String(n).padStart(2, "0"); }
@@ -57,13 +57,9 @@
   function searchResults() {
     var words = normalize(state.query).split(" ").filter(Boolean);
     return site.indicators.map(function (ind) {
-      var pool = ind.requirements.filter(function (r) {
-        return !state.publishedOnly || hasFiles(r);
-      });
-      if (state.publishedOnly && !pool.length) return null;
       if (!words.length) return { ind: ind, hits: [] };
 
-      var hits = pool.filter(function (r) {
+      var hits = ind.requirements.filter(function (r) {
         var text = [r.id, r.title, r.expects || ""].concat(r.files.map(function (f) {
           return f.title + " " + (f.year || "");
         })).join(" ");
@@ -88,9 +84,7 @@
         })) : null);
     }));
     if (!results.length) {
-      list.append(el("li", { class: "empty" }, state.publishedOnly && !state.query
-        ? "لا توجد أدلة متوفرة حتى الآن."
-        : "لا توجد نتائج مطابقة. جرّب كلمة أخرى أو ألغِ خيار المتوفر فقط."));
+      list.append(el("li", { class: "empty" }, "لا توجد نتائج مطابقة. جرّب كلمة أخرى."));
     }
     live.textContent = "عدد المؤشرات المعروضة: " + results.length;
   }
@@ -135,11 +129,8 @@
     var list = el("ol", { class: "index" });
     var live = el("p", { class: "sr", "aria-live": "polite" });
     var input = el("input", { type: "search", id: "q", placeholder: "ابحث في المؤشرات والأدلة", "aria-label": "ابحث في المؤشرات والأدلة" });
-    var check = el("input", { type: "checkbox" });
     input.value = state.query;
-    check.checked = state.publishedOnly;
     input.addEventListener("input", function () { state.query = input.value; renderRows(list, live); });
-    check.addEventListener("change", function () { state.publishedOnly = check.checked; renderRows(list, live); });
     renderRows(list, live);
     var requirements = site.indicators.reduce(function (n, ind) { return n + ind.requirements.length; }, 0);
 
@@ -150,7 +141,7 @@
         el("ul", { class: "pills" },
           el("li", {}, site.indicators.length + " مؤشرات"),
           el("li", {}, requirements + " متطلبًا"))),
-      el("div", { class: "search", role: "search" }, input, el("label", { class: "check" }, check, "المتوفر فقط"), layoutSwitch(list)),
+      el("div", { class: "search", role: "search" }, input, layoutSwitch(list)),
       list,
       live
     ];
