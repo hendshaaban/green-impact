@@ -78,7 +78,7 @@
     var results = searchResults();
     list.replaceChildren.apply(list, results.map(function (res) {
       var ind = res.ind;
-      return el("li", { class: "row" },
+      return el("li", { class: "row tone-" + (ind.id - 1) % 4 },
         el("a", { class: "row-link", href: "#/i/" + ind.id },
           el("span", { class: "num" }, pad(ind.id)),
           el("span", { class: "row-title" }, ind.title),
@@ -141,11 +141,15 @@
     input.addEventListener("input", function () { state.query = input.value; renderRows(list, live); });
     check.addEventListener("change", function () { state.publishedOnly = check.checked; renderRows(list, live); });
     renderRows(list, live);
+    var requirements = site.indicators.reduce(function (n, ind) { return n + ind.requirements.length; }, 0);
 
     return [
-      el("section", { class: "intro" },
-        el("h1", {}, "خدمة المجتمع وتنمية البيئة"),
-        el("p", { class: "muted" }, "خطط القطاع وأدلة مؤشراته التسعة في مكان واحد. كلية الحاسبات والمعلومات، جامعة قناة السويس.")),
+      el("section", { class: "hero" },
+        el("h1", {}, "خدمة المجتمع ", el("span", {}, "وتنمية البيئة")),
+        el("p", {}, "كلية الحاسبات والمعلومات، جامعة قناة السويس"),
+        el("ul", { class: "pills" },
+          el("li", {}, site.indicators.length + " مؤشرات"),
+          el("li", {}, requirements + " متطلبًا"))),
       el("div", { class: "search", role: "search" }, input, el("label", { class: "check" }, check, "المتوفر فقط"), layoutSwitch(list)),
       list,
       live
@@ -256,6 +260,7 @@
       view = notFound(); title = "الصفحة غير موجودة";
     }
 
+    document.body.classList.toggle("home", parts[0] === "");
     main.replaceChildren.apply(main, view);
     document.title = title + " | Green Impact";
     document.querySelectorAll("[data-nav]").forEach(function (a) {
