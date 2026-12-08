@@ -13,7 +13,7 @@
 window.SITE = {
   submitUrl: "",     // رابط نموذج Google لإرسال الأدلة
   complaintUrl: "",  // رابط نموذج Google للشكاوى والمقترحات
-  draft: true,
+  draft: false,
   logos: [],
   indicators: [
     {
