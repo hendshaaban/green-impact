@@ -3,8 +3,12 @@
 
   var site = window.SITE;
   var main = document.getElementById("main");
-  var state = { query: "", layout: "grid" };
-  try { if (localStorage.getItem("gi-layout") === "list") state.layout = "list"; } catch (e) {}
+  // على الهاتف العرض الافتراضي قائمة، واختيار المستخدم المحفوظ له الأولوية.
+  var state = { query: "", layout: window.matchMedia("(max-width: 560px)").matches ? "list" : "grid" };
+  try {
+    var saved = localStorage.getItem("gi-layout");
+    if (saved === "list" || saved === "grid") state.layout = saved;
+  } catch (e) {}
 
   function pad(n) { return String(n).padStart(2, "0"); }
 
